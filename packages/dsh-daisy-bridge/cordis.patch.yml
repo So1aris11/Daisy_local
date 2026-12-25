@@ -1,0 +1,3 @@
+- insert:
+    - id: daisy-bridge
+      name: '@daisy-ai/dsh-bridge'

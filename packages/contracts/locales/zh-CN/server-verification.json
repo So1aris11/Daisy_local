@@ -1,0 +1,14 @@
+{
+  "server-verification.toolClarify": "在独立侧聊中询问本次交付的路径、依据或口径。尽量合并影响验收的相关问题。答复只作线索。暂时失败可重试，证据充分时结束追问并给出结论。",
+  "server-verification.toolReply": "仅原执行者可就指定工单答复审核员。只提供已有信息，禁止重复执行。",
+  "server-verification.toolStatus": "默认简报。查询具体工单的完整进度和核验历史用 taskId，读取单份报告用 report_read。",
+  "server-verification.toolCreate": "按需核验项目用 prompt 和 acceptance 建单。reviewRequirement 默认 auto，纯分析可用 report，文件验收用 read，行为、程序执行或关键数值复算指定 run。referenceTasks 只提供可用摘要，实际产物依赖用 dependsOn。按风险选择 reviewLevel，遵守主人下限。阶段可省略。按需核验合并 reviewPaths 与 ready.files，经典审核按 reviewPaths 冻结，未设时使用 ready.files。使用工作区相对路径，命名原件可用 reviewInputs。 outputDependencies 用上游任务 ID 映射所需的已核验文件相对路径数组。每个上游只选一种关系。不同成果分列 reviewCriteria，避免整张工单只有一条复合验收项。",
+  "server-verification.toolPlan": "在获得执行报告前记录独立计划。按需核验 L1、L2 可省略，L3 和经典审核必需。不得降低级别。按需核验须在查看报告前确定 L3。",
+  "server-verification.toolRead": "按相对路径读取审核文件。按需核验支持 action=list（path=. 或目录，可传文件名子串 query）、inspect（登记元数据）、read（登记并读文件）。criterion 在按需核验默认 1。经典审核需要清单内文件和 criterion。用 offset 翻页。",
+  "server-verification.toolSubmit": "仅审核代理可用。一次提交 1 至 12 个隔离检查，criterion 从 1 开始编号，每段脚本按 UTF-8 计算最大 12 KiB。Python 和 sh 需要 Linux 和 bubblewrap，工作目录为 /work，只读交付物位于 /input。SQL 可查 files(path,size,sha256,content) 和 csv_rows(path,row_num,fields)，其中 fields 为 JSON 数组，第一行的 row_num 为 1。SQL 限单个文件 2 MiB、输入合计 8 MiB、CSV 共 3 万行、执行 3 秒。SELECT 必须读取冻结数据并返回至少一行且每行首列都是数字 1 才算通过。提交成功后立即结束本轮，宿主将异步执行并唤醒你做出结论，等待期间不要交报告。 审核脚本不含密钥。按需核验可省略 snapshotId，补验限 30 分钟，连续三批无进展后暂停。经典审核补验需原 snapshotId，最多两批。使用 repairReason 和 replacesCheckId，仅修正可修的脚本错误。",
+  "server-verification.toolReport": "提交结论和摘要。按需核验自动关联证据，L3 及混合结论按验收项写 status 和 note。经典审核需要 snapshotId 和 evidenceIds。仅证实的交付缺陷触发返工，缺证写 unverified，禁止忽略真实失败。",
+  "server-verification.standardCreate": "prompt 写目标和交付预期，acceptance 只列必要结果。默认授权常规验收与返工，关键任务设 acceptanceMode=main。referenceTasks 提供参考，dependsOn 只列必要依赖，并行写入声明独立 resources。仅明确要求严格验证时使用 reviewLevel=L3。",
+  "server-verification.standardReport": "提交独立意见及理由。达标用 approved，实质缺陷用 rejected 并给出最小修复，请主代理裁决用 blocked。",
+  "server-verification.standardRead": "按需使用工作区相对路径。list 只列目录，read 读取内容，inspect 查看元数据。隔离脚本访问本次选中的文件时使用返回的 file.path。",
+  "server-verification.standardSubmit": "可选隔离检查。先读取或 inspect 所需文件。一次提交必要的检查，成功后结束本轮，收到结果后给出判断。"
+}
